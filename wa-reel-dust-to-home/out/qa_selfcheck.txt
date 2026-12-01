@@ -1,8 +1,8 @@
 container duration 20.500s (target 20.50 +-0.05): OK
 video stream: stream|profile=High|width=1080|height=1920|pix_fmt=yuv420p|r_frame_rate=30/1|nb_read_frames=615
-frames decoded: 615; black picture frames: 97; expected (gaps): 97; unexpected black: []; gap frames not black: []
-EDL cuts: [1.0, 1.87, 3.13, 3.7, 4.3, 5.17, 6.17, 7.53, 8.3, 9.4, 10.47, 11.6, 12.4, 12.97, 13.77, 14.77, 15.53, 16.07, 16.33, 16.63, 17.13, 17.97, 18.53, 18.77, 19.0, 19.27, 19.6, 19.8]
-detected cuts: [1.0, 1.9, 3.133, 3.7, 4.3, 5.2, 6.2, 7.533, 8.3, 9.4, 10.5, 11.6, 12.4, 13.0, 13.8, 14.8, 15.533, 16.1, 16.333, 16.633, 17.133, 18.0, 18.533, 18.8, 19.0, 19.3, 19.6, 19.8]
+frames decoded: 615; black picture frames: 70; expected (gaps): 70; unexpected black: []; gap frames not black: []
+EDL cuts: [1.37, 1.87, 3.13, 3.7, 4.3, 5.67, 6.17, 7.53, 8.3, 9.4, 10.47, 11.6, 12.4, 12.97, 13.77, 14.77, 15.53, 16.07, 16.33, 16.63, 17.13, 17.97, 18.53, 18.77, 19.0, 19.27, 19.6, 19.8]
+detected cuts: [1.4, 1.9, 3.133, 3.7, 4.3, 5.7, 6.2, 7.533, 8.3, 9.4, 10.5, 11.6, 12.4, 13.0, 13.8, 14.8, 15.533, 16.1, 16.333, 16.633, 17.133, 18.0, 18.533, 18.8, 19.0, 19.3, 19.6, 19.8]
 EDL cuts (frame-quantised) not detected: []
-plus-button mean luma range across frames: 216.4..216.8
+plus-button mean luma range across frames: 216.4..216.7
 playhead mean luma range across frames: 250.8..255.0

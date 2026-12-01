@@ -2,8 +2,8 @@
  {
   "type": "clip",
   "src": "before/IMG_4487.jpg",
-  "dur": 1.0,
-  "label": "1,0s",
+  "dur": 1.37,
+  "label": "1,4s",
   "focus_x": 0.55,
   "focus_y": 0.62,
   "move": "push_in",
@@ -16,7 +16,7 @@
  },
  {
   "type": "gap",
-  "dur": 0.87,
+  "dur": 0.5,
   "label": "0,9s"
  },
  {
@@ -24,15 +24,15 @@
   "src": "before/IMG_5461.jpg",
   "dur": 1.26,
   "label": "1,3s",
-  "focus_x": 0.55,
-  "focus_y": 0.55,
+  "focus_x": 0.5,
+  "focus_y": 0.6,
   "move": "pan_right",
   "zoom": [
-   1.04,
-   1.04
+   1.25,
+   1.25
   ],
   "beat": "before",
-  "note": "Poured wall + membrane. Slow pan along the wall toward the corner."
+  "note": "Poured wall + membrane. Slow pan along the wall toward the corner. | v3: tighter crop hides neighbour houses at top"
  },
  {
   "type": "gap",
@@ -57,8 +57,8 @@
  {
   "type": "clip",
   "src": "before/IMG_6796.jpg",
-  "dur": 0.87,
-  "label": "0,9s",
+  "dur": 1.37,
+  "label": "1,4s",
   "focus_x": 0.48,
   "focus_y": 0.5,
   "move": "pan_right",
@@ -71,7 +71,7 @@
  },
  {
   "type": "gap",
-  "dur": 1.0,
+  "dur": 0.5,
   "label": "1,0s"
  },
  {
@@ -145,14 +145,14 @@
   "dur": 0.8,
   "label": "0,8s",
   "focus_x": 0.6,
-  "focus_y": 0.6,
+  "focus_y": 0.66,
   "move": "push_in",
   "zoom": [
-   1.0,
-   1.08
+   1.24,
+   1.3
   ],
   "beat": "pair",
-  "note": "PAIR 2 after: marble shower; focus 0.6 puts niche + bench in the same screen spot as the red bench before. Toilet at the far right stays out."
+  "note": "PAIR 2 after: marble shower; focus 0.6 puts niche + bench in the same screen spot as the red bench before. Toilet at the far right stays out. | v3: tighter crop on niche + bench instead of blank wall"
  },
  {
   "type": "clip",

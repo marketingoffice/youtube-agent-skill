@@ -79,10 +79,10 @@ def grade(img, kind, warmth=0.0):
     lum = (x[..., 0:1] * 0.2126 + x[..., 1:2] * 0.7152 + x[..., 2:3] * 0.0722)
     if kind == "before":
         sat, gain, lift, expo, contrast = 0.80, (1.045, 1.01, 0.93), 0.035, 0.97, 0.90
-    elif kind == "hero":
-        sat, gain, lift, expo, contrast = 0.97, (1.06, 1.015, 0.91), 0.012, 1.05, 0.98
-    else:
-        sat, gain, lift, expo, contrast = 0.94, (1.045, 1.01, 0.93), 0.015, 1.0, 0.97
+    elif kind == "hero":  # v3: golden, lamp-lit finale (closer to the reference's mood)
+        sat, gain, lift, expo, contrast = 0.97, (1.09, 1.0, 0.84), 0.010, 0.97, 1.02
+    else:                 # v3: warmer, slightly lower exposure for the reveal
+        sat, gain, lift, expo, contrast = 0.93, (1.07, 1.0, 0.87), 0.012, 0.95, 1.01
     x = lum + (x - lum) * sat
     x = x * np.array(gain, np.float32) * expo
     x = (x - 0.5) * contrast + 0.5
