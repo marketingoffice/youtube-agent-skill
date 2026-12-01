@@ -6,3 +6,5 @@ footage/**/*.mp4
 reference/
 _unused_mixed_projects/
 out/*.mp4
+out/WA_Oradell_BeforeAfter_IG_PostingKit/
+out/*.zip

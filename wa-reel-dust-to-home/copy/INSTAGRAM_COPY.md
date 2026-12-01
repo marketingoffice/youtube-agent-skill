@@ -14,7 +14,7 @@
 It started as a hole in the ground and a set of foundation walls.
 Then came the framing, the insulation, the red waterproofing in the shower, and the raw pine treads on the stair. For a long stretch it was noise, mud and a hundred small decisions.
 
-Now: a vaulted family room around a stone fireplace. A marble shower with a bench right where the framing said it would be. A two-storey foyer with an iron-and-oak staircase. A kitchen built around its island.
+Now: a vaulted family room around a stone fireplace. A marble shower with a bench right where the framing said it would be. A two-story foyer with an iron-and-oak staircase. A kitchen built around its island.
 
 Same house, start to finish. Built by WA Construct.
 
@@ -79,7 +79,7 @@ Notes:
 ---
 
 ## 5. Alt text
-> Fast-cut before-and-after montage of one WA Construct new build in Oradell, New Jersey, styled as a phone video-editing timeline. Before: poured foundation walls in an excavation, full two-storey wood framing, a house wrapped in housewrap, an insulated vaulted family room with the fireplace framed, a shower pan with red waterproofing and a built-in bench, and a foyer with raw stair treads. After: the same family room with a white stacked-stone fireplace under a vaulted ceiling, a marble walk-in shower with bench and mosaic niche, a two-storey foyer with an iron lantern and oak-and-iron staircase, and a kitchen with a teal island under glass pendants.
+> Fast-cut before-and-after montage of one WA Construct new build in Oradell, New Jersey, styled as a phone video-editing timeline. Before: poured foundation walls in an excavation, full two-story wood framing, a house wrapped in housewrap, an insulated vaulted family room with the fireplace framed, a shower pan with red waterproofing and a built-in bench, and a foyer with raw stair treads. After: the same family room with a white stacked-stone fireplace under a vaulted ceiling, a marble walk-in shower with bench and mosaic niche, a two-story foyer with an iron lantern and oak-and-iron staircase, and a kitchen with a teal island under glass pendants.
 
 ---
 
