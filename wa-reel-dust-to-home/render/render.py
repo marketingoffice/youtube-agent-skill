@@ -52,6 +52,8 @@ PLUS_R = 15
 PLUS_ARM, PLUS_THICK = 30, 8           # ref 20 x 5
 LABEL_CX, LABEL_BASE = 540, 323        # ref text centred on frame, baseline ~215
 LABEL_SIZE = 57
+HOOK_SIZE = 84                         # v4 hook text
+HOOK_Y0 = 640                          # sprite top (text centred ~y770, clear of IG UI)
 PRE_START_GREY = 19                    # area before t=0 in the ref strip
 FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/inter/Inter-Bold.otf",
@@ -84,7 +86,10 @@ def grade(img, kind, warmth=0.0):
     else:                 # v3: warmer, slightly lower exposure for the reveal
         sat, gain, lift, expo, contrast = 0.93, (1.07, 1.0, 0.87), 0.012, 0.95, 1.01
     x = lum + (x - lum) * sat
-    x = x * np.array(gain, np.float32) * expo
+    # v4: warm the mids/shadows but keep near-whites neutral (white cabinets, walls, marble stay white)
+    m = np.clip((0.90 - lum) / 0.35, 0.0, 1.0)
+    g = np.array(gain, np.float32)
+    x = x * (1.0 + (g - 1.0) * m) * expo
     x = (x - 0.5) * contrast + 0.5
     x = lift + x * (1.0 - lift)
     # gentle highlight roll-off (phone tone curve)
@@ -225,6 +230,68 @@ class Clip:
                               borderMode=cv2.BORDER_REFLECT)
 
 
+class VideoClip:
+    """Real video segment (v4). 16:9 source cropped to 9:16 at focus_x; real camera motion only."""
+
+    def __init__(self, e, start):
+        self.e = dict(e)
+        self.start = start
+        self.dur = float(e["dur"])
+        self.end = start + self.dur
+        self.label = e["label"]
+        self.is_gap = False
+        self.kind = "after"
+        cap = cv2.VideoCapture(os.path.join(FOOT, e["src"]))
+        sfps = cap.get(cv2.CAP_PROP_FPS) or 29.97
+        n = int(round(self.dur * FPS))
+        want = [int(round((e["in"] + k / FPS) * sfps)) for k in range(n + 1)]
+        first = want[0]
+        cap.set(cv2.CAP_PROP_POS_FRAMES, first)
+        cache, idx = {}, first
+        while idx <= want[-1]:
+            ok, fr = cap.read()
+            if not ok:
+                break
+            if idx in want:
+                cache[idx] = fr
+            idx += 1
+        cap.release()
+        last = max(cache)
+        self.frames = []
+        for wi in want:
+            fr = cache.get(wi, cache[min(wi, last)] if min(wi, last) in cache else cache[last])
+            self.frames.append(self._prep(fr))
+
+    def _prep(self, fr):
+        h0, w0 = fr.shape[:2]
+        cw = h0 * W / H
+        fx = self.e.get("focus_x", 0.5)
+        x0 = min(max(fx * w0 - cw / 2, 0), w0 - cw)
+        crop = fr[:, int(round(x0)):int(round(x0 + cw))]
+        im = cv2.resize(crop, (W, H), interpolation=cv2.INTER_CUBIC)
+        # gentle unsharp to offset the 1.78x upscale
+        bl = cv2.GaussianBlur(im, (0, 0), 1.6)
+        im = cv2.addWeighted(im, 1.35, bl, -0.35, 0)
+        im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+        return grade(im, "after")
+
+    def render(self, t, drift=False):
+        k = int(round((t - self.start) * FPS))
+        return self.frames[min(max(k, 0), len(self.frames) - 1)].copy()
+
+    def thumb(self):
+        f = self.frames[0]
+        hh = H
+        hw = hh * TILE_W / THUMB_H
+        x0 = (W - hw) / 2
+        crop = f[:, max(int(x0), 0):int(x0 + hw)] if hw < W else f
+        return cv2.resize(crop, (TILE_W, THUMB_H), interpolation=cv2.INTER_AREA)
+
+
+def make_clip(e, start):
+    return VideoClip(e, start) if e["type"] == "video" else Clip(e, start)
+
+
 # ---------------------------------------------------------------- overlay
 def aa_rounded(w, h, r, ss=4):
     m = Image.new("L", (w * ss, h * ss), 0)
@@ -317,6 +384,28 @@ class Overlay:
                             fill=(255, 255, 255, 255))
         im = im.resize((W, 160), Image.LANCZOS)
         self.static = np.asarray(im).astype(np.float32) / 255.0
+        self.texts = {}
+        for c in clips:
+            tx = c.e.get("text")
+            if tx and tx not in self.texts:
+                self.texts[tx] = self._text_sprite(tx)
+
+    def _text_sprite(self, text):
+        """v4 hook text: bold white, soft shadow, centred under the timeline."""
+        from PIL import ImageFilter
+        ss = 2
+        f = ImageFont.truetype(self.font.path, HOOK_SIZE * ss)
+        im = Image.new("RGBA", (W * ss, 260 * ss), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.multiline_text((W * ss // 2, 130 * ss), text, font=f, fill=(255, 255, 255, 255),
+                         anchor="mm", align="center", spacing=10 * ss)
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(14 * ss)).point(lambda v: min(255, int(v * 1.15))))
+        sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh2.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(3 * ss)).point(lambda v: int(v * 0.6)))
+        sh = Image.alpha_composite(sh, sh2)
+        im = Image.alpha_composite(sh, im).resize((W, 260), Image.LANCZOS)
+        return np.asarray(im).astype(np.float32) / 255.0
 
     def _label_sprite(self, text):
         ss = 3
@@ -333,7 +422,12 @@ class Overlay:
         im = im.resize((420, 120), Image.LANCZOS)
         return np.asarray(im).astype(np.float32) / 255.0
 
-    def apply(self, frame, t, label):
+    def apply(self, frame, t, label, text=None):
+        if text:
+            sp = self.texts[text]
+            a = sp[..., 3:4]
+            sl = frame[HOOK_Y0:HOOK_Y0 + sp.shape[0]]
+            sl[:] = sl * (1 - a) + sp[..., :3] * a
         # 1. opaque strip band
         frame[STRIP_Y0:STRIP_Y1, STRIP_X0:STRIP_X1] = 0.0
         frame[STRIP_Y0:STRIP_Y0 + 2, STRIP_X0:STRIP_X1] = 0.035   # faint top edge like the ref
@@ -367,7 +461,7 @@ class Renderer:
         self.clips = []
         t = 0.0
         for e in edl:
-            c = Clip(e, t)
+            c = make_clip(e, t)
             self.clips.append(c)
             t = c.end
         self.total = t
@@ -399,7 +493,7 @@ class Renderer:
             amp = 0.015 * (0.55 + 0.9 * lum * (1 - lum) * 2)   # strongest in midtones
             f = np.clip(f + n[..., None] * amp, 0, 1)
         if overlay:
-            f = self.overlay.apply(f, t, c.label)
+            f = self.overlay.apply(f, t, c.label, c.e.get("text"))
         return c, f
 
     @staticmethod
