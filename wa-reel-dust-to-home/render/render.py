@@ -140,28 +140,58 @@ class Clip:
         self.h, self.w = self.img.shape[:2]
         self.cover = max(W / self.w, H / self.h)
 
-    def window(self, p, extra=1.012):
-        """Return (cx, cy, scale) in source px for progress p (0..1)."""
-        e = self.e
-        q = ease_motion(p)
-        z = (e["zoom"][0] + (e["zoom"][1] - e["zoom"][0]) * q) * extra
-        fx, fy = e["focus_x"], e["focus_y"]
-        mv = e["move"]
-        if mv == "pan_right":
-            fx = fx - 0.06 + 0.12 * q
-        elif mv == "pan_left":
-            fx = fx + 0.06 - 0.12 * q
-        elif mv == "tilt_up":
-            fy = fy + 0.05 - 0.10 * q
-        elif mv == "tilt_down":
-            fy = fy - 0.05 + 0.10 * q
-        scale = self.cover * z                    # output px per source px
-        hw, hh = W / 2 / scale, H / 2 / scale     # half window in source px
+    # Stabilised camera (v2): moves are SPEED-based, not distance-based, so a
+    # 0.2s flash barely moves and a 1.3s shot glides; endpoints are clamped
+    # first and then interpolated linearly, so the camera never hits the image
+    # edge mid-move (which caused the sudden stops/jerks in v1).
+    ZOOM_RATE = 0.035      # +3.5% scale per second for push_in / pull_out
+    PAN_RATE = 66.0        # output px per second (~2.2 px/frame) for pans/tilts
+
+    def _clamped(self, fx, fy, z):
+        scale = self.cover * z
+        hw, hh = W / 2 / scale, H / 2 / scale
         cx = min(max(fx * self.w, hw), self.w - hw)
         cy = min(max(fy * self.h, hh), self.h - hh)
         return cx, cy, scale
 
-    def render(self, t, drift=True):
+    def _endpoints(self, extra):
+        if getattr(self, "_ep", None) and self._ep[0] == extra:
+            return self._ep[1]
+        e = self.e
+        z0 = e["zoom"][0] * extra
+        fx, fy, mv = e["focus_x"], e["focus_y"], e["move"]
+        zr = 1.0 + self.ZOOM_RATE * self.dur
+        if mv == "push_in":
+            za, zb = z0, z0 * zr
+        elif mv == "pull_out":
+            za, zb = max(e["zoom"]) * extra, max(e["zoom"]) * extra / zr
+        else:
+            za = zb = z0 * (1.0 + 0.5 * self.ZOOM_RATE * self.dur)  # tiny drift-in
+        a = self._clamped(fx, fy, za)
+        travel = self.PAN_RATE * self.dur / a[2]   # source px
+        dx = dy = 0.0
+        if mv == "pan_right":
+            dx = travel
+        elif mv == "pan_left":
+            dx = -travel
+        elif mv == "tilt_up":
+            dy = -travel
+        elif mv == "tilt_down":
+            dy = travel
+        a = self._clamped((fx * self.w - dx / 2) / self.w, (fy * self.h - dy / 2) / self.h, za)
+        b = self._clamped((fx * self.w + dx / 2) / self.w, (fy * self.h + dy / 2) / self.h, zb)
+        self._ep = (extra, (a, b))
+        return a, b
+
+    def window(self, p, extra=1.012):
+        """Return (cx, cy, scale) in source px for progress p (0..1)."""
+        p = min(max(p, 0.0), 1.0)
+        (ax, ay, as_), (bx, by, bs) = self._endpoints(extra)
+        # constant velocity; scale interpolated geometrically (uniform zoom speed)
+        s = as_ * (bs / as_) ** p
+        return ax + (bx - ax) * p, ay + (by - ay) * p, s
+
+    def render(self, t, drift=False):  # v2: synthetic handheld wobble disabled (read as shake)
         p = (t - self.start) / self.dur
         cx, cy, s = self.window(p)
         ang = 0.0

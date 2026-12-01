@@ -25,6 +25,10 @@
 - Copy: no invented timeline, price, quote, award or client name ✅. "Same house, start to finish" is accurate ✅
 - Motion is Ken Burns on real photos only; no AI changes to the content ✅
 
+## v2 camera fix (shake)
+- v1: peak camera speed of 31 px/frame (the fast pans juddered), sudden stops when the crop hit the photo edge mid-tilt, and synthetic handheld wobble with rotation.
+- v2: speed-based moves (~2.2 px/frame and 3.5% zoom per second), edges clamped before interpolating, wobble removed. Measured: peak 2.6 px/frame, no jerk; the rendered video's p95 frame-to-frame shift is 2.6 px ✅
+
 ## Optional polish (not blocking)
 1. 12.0s: the VMD_010 shower "after" crop is mostly plain marble wall, which makes it the weakest match-cut. It could shift focus_x toward the bench.
 2. 2.0–3.0s: IMG_5461 shows neighbour houses along the top edge. A slightly tighter zoom would hide them.
