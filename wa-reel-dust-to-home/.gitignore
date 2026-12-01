@@ -1,0 +1,8 @@
+# media stays out of git (client photos, third-party reference reel, renders)
+footage/**/*.jpg
+footage/**/*.jpeg
+footage/**/*.heic
+footage/**/*.mp4
+reference/
+_unused_mixed_projects/
+out/*.mp4
