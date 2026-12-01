@@ -1,0 +1,397 @@
+[
+ {
+  "type": "clip",
+  "src": "before/IMG_4487.jpg",
+  "dur": 1.0,
+  "label": "1,0s",
+  "focus_x": 0.55,
+  "focus_y": 0.62,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "before",
+  "note": "Day-1 chaos: foundation forms in the excavation. focus_y low to keep neighbour houses mostly out of the top edge."
+ },
+ {
+  "type": "gap",
+  "dur": 0.87,
+  "label": "0,9s"
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_5461.jpg",
+  "dur": 1.26,
+  "label": "1,3s",
+  "focus_x": 0.55,
+  "focus_y": 0.55,
+  "move": "pan_right",
+  "zoom": [
+   1.04,
+   1.04
+  ],
+  "beat": "before",
+  "note": "Poured wall + membrane. Slow pan along the wall toward the corner."
+ },
+ {
+  "type": "gap",
+  "dur": 0.57,
+  "label": "0,6s"
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_5883.jpg",
+  "dur": 0.6,
+  "label": "0,6s",
+  "focus_x": 0.4,
+  "focus_y": 0.6,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.1
+  ],
+  "beat": "before",
+  "note": "Slab from above, fall colour. Merges ref cuts 3.7/3.9 into one 0.6s shot."
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_6796.jpg",
+  "dur": 0.87,
+  "label": "0,9s",
+  "focus_x": 0.48,
+  "focus_y": 0.5,
+  "move": "pan_right",
+  "zoom": [
+   1.02,
+   1.02
+  ],
+  "beat": "before",
+  "note": "Full two-storey framing (hero framing). Keep telehandler at right edge; worker is tiny/unidentifiable."
+ },
+ {
+  "type": "gap",
+  "dur": 1.0,
+  "label": "1,0s"
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_7535.jpg",
+  "dur": 1.36,
+  "label": "1,4s",
+  "focus_x": 0.42,
+  "focus_y": 0.5,
+  "move": "tilt_up",
+  "zoom": [
+   1.04,
+   1.1
+  ],
+  "beat": "before",
+  "note": "Sheathed shell with roof on and porch framed, blue sky. Chosen over IMG_8124 because that one's 9:16 crop is wall-to-wall Tyvek logos. focus 0.42 keeps the pickup (right) out of frame."
+ },
+ {
+  "type": "gap",
+  "dur": 0.77,
+  "label": "0,8s"
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_8385.jpg",
+  "dur": 1.1,
+  "label": "1,1s",
+  "focus_x": 0.72,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "pair",
+  "note": "PAIR 1 before: vaulted family room, fireplace box framed between openings. Fireplace centred. focus 0.72 (not 0.52): the fireplace sits right of centre in this portrait source; subject-aligned so the fireplace lands in the same screen spot as VMD_033."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_033.jpg",
+  "dur": 1.07,
+  "label": "1,1s",
+  "focus_x": 0.52,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "pair",
+  "note": "PAIR 1 after: lit stone fireplace, same focus/move = match cut. Best pair. Floor-outlet cutout lower right sits near crop edge; nudge to 0.5 if visible."
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_8391_2.jpg",
+  "dur": 1.13,
+  "label": "1,1s",
+  "focus_x": 0.55,
+  "focus_y": 0.6,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "pair",
+  "note": "PAIR 2 before: red shower pan, bench and niche blocking."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_010.jpg",
+  "dur": 0.8,
+  "label": "0,8s",
+  "focus_x": 0.6,
+  "focus_y": 0.6,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "pair",
+  "note": "PAIR 2 after: marble shower; focus 0.6 puts niche + bench in the same screen spot as the red bench before. Toilet at the far right stays out."
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_1718.jpg",
+  "dur": 0.57,
+  "label": "0,6s",
+  "focus_x": 0.58,
+  "focus_y": 0.5,
+  "move": "tilt_up",
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "beat": "pair",
+  "note": "PAIR 3 before: two-storey foyer, raw stair treads. Merges ref cuts 12.4/12.7."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_014.jpg",
+  "dur": 0.8,
+  "label": "0,8s",
+  "focus_x": 0.58,
+  "focus_y": 0.5,
+  "move": "tilt_up",
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "beat": "pair",
+  "note": "PAIR 3 after: native portrait foyer, tilt up to lantern chandelier + arched transom."
+ },
+ {
+  "type": "clip",
+  "src": "before/IMG_8332.jpg",
+  "dur": 1.0,
+  "label": "1,0s",
+  "focus_x": 0.55,
+  "focus_y": 0.5,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "pair",
+  "note": "PAIR 4 before: open first floor in framing, steel beam leading lines."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_040.jpg",
+  "dur": 0.76,
+  "label": "0,8s",
+  "focus_x": 0.55,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "beat": "pair",
+  "note": "PAIR 4 after: open plan, teal island + pendants. Hands off into the reveal."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_039.jpg",
+  "dur": 0.54,
+  "label": "0,5s",
+  "focus_x": 0.42,
+  "focus_y": 0.58,
+  "move": "pan_right",
+  "zoom": [
+   1.05,
+   1.05
+  ],
+  "beat": "reveal",
+  "note": "Reveal starts: island top in foreground, depth to range wall."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_038.jpg",
+  "dur": 0.26,
+  "label": "0,3s",
+  "focus_x": 0.53,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "beat": "reveal",
+  "note": "Wide kitchen, island + five pendants."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_041.jpg",
+  "dur": 0.3,
+  "label": "0,3s",
+  "focus_x": 0.42,
+  "focus_y": 0.65,
+  "move": "push_in",
+  "zoom": [
+   1.12,
+   1.18
+  ],
+  "beat": "reveal",
+  "note": "Range + hood detail. Zoomed and low focus_y to hide unfinished hood underside top-right."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_015.jpg",
+  "dur": 0.5,
+  "label": "0,5s",
+  "focus_x": 0.74,
+  "focus_y": 0.5,
+  "move": "tilt_up",
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "beat": "reveal",
+  "note": "Oak + iron staircase."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_037.jpg",
+  "dur": 0.84,
+  "label": "0,8s",
+  "focus_x": 0.6,
+  "focus_y": 0.5,
+  "move": "pan_left",
+  "zoom": [
+   1.03,
+   1.03
+  ],
+  "beat": "reveal",
+  "note": "Great room built-ins with sconces, pan toward kitchen."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_009.jpg",
+  "dur": 0.56,
+  "label": "0,6s",
+  "focus_x": 0.68,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "beat": "reveal",
+  "note": "Primary bath vanities. focus 0.68 -> crop 0.49-0.87, left third (tagged staging furniture) excluded."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_002.jpg",
+  "dur": 0.24,
+  "label": "0,2s",
+  "focus_x": 0.62,
+  "focus_y": 0.5,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "beat": "reveal",
+  "note": "Navy vanity + waterjet mosaic."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_016.jpg",
+  "dur": 0.23,
+  "label": "0,2s",
+  "focus_x": 0.5,
+  "focus_y": 0.45,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "beat": "reveal",
+  "note": "Coffered dining + chandelier. Crop keeps the side windows (street view) mostly out."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_021.jpg",
+  "dur": 0.27,
+  "label": "0,3s",
+  "focus_x": 0.42,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "beat": "reveal",
+  "note": "Sage mudroom cubbies."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_044.jpg",
+  "dur": 0.33,
+  "label": "0,3s",
+  "focus_x": 0.62,
+  "focus_y": 0.55,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "beat": "reveal",
+  "note": "Sink run + teal island. focus 0.62 keeps kids' play structure (left window) out."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_003.jpg",
+  "dur": 0.2,
+  "label": "0,2s",
+  "focus_x": 0.45,
+  "focus_y": 0.5,
+  "move": "push_in",
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "beat": "reveal",
+  "note": "Teal primary bedroom, last flash before the hero."
+ },
+ {
+  "type": "clip",
+  "src": "after/VMD_036.jpg",
+  "dur": 0.7,
+  "label": "0,7s",
+  "focus_x": 0.4,
+  "focus_y": 0.52,
+  "move": "pull_out",
+  "zoom": [
+   1.12,
+   1.0
+  ],
+  "beat": "reveal",
+  "note": "HERO END: fireplace + kitchen beyond, warmest grade, held 0.7s. Pull-out opens the space like a final exhale."
+ }
+]
