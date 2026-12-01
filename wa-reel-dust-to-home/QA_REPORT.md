@@ -1,0 +1,37 @@
+# QA Report: WA Oradell Before/After IG Reel
+
+**Verdict: PASS, ready to post** (2 optional polish items listed below)
+
+## Technical
+| Check | Result |
+|---|---|
+| Format | 1080x1920, 30fps, H.264 High, yuv420p, +faststart ✅ |
+| Duration | 20.500s, matches the reference so the trending audio lines up ✅ |
+| Cuts | 28/28 EDL cuts land on the reference's beat times (frame-quantised) ✅ |
+| Black frames | only the 4 intended timeline "gaps" (97 frames) ✅ |
+| Overlay | stable, no flicker; geometry measured against the reference ✅ |
+| Publish file audio | silent track, so the trending sound is added in-app via "Use audio" ✅ |
+| File size | 40 MB (fine for IG) ✅ |
+
+## Style match against the reference
+- Editing-timeline overlay (duration label, thumbnail strip, trim pills, playhead, "+") ✅ matches closely
+- Black scroll-gap frames between early shots ✅ (the ~1s gaps at 1.0s and 5.2s are as long as the reference's)
+- Pacing: slower "before" shots, then pairs, then 0.2–0.5s reveal cuts, ending on the warm fireplace hero shot ✅
+- Grade: muted and warm before; bright and warm after. The reveal is brighter than the reference's moody phone footage, because the pro photos were kept natural so the finishes aren't misrepresented. ⚠️ acceptable
+
+## Honesty, brand and safety
+- ONE project only (Oradell); every frame is from that house ✅
+- No workers' faces, no other company's branding, no house numbers or plates ✅
+- Copy: no invented timeline, price, quote, award or client name ✅. "Same house, start to finish" is accurate ✅
+- Motion is Ken Burns on real photos only; no AI changes to the content ✅
+
+## Optional polish (not blocking)
+1. 12.0s: the VMD_010 shower "after" crop is mostly plain marble wall, which makes it the weakest match-cut. It could shift focus_x toward the bench.
+2. 2.0–3.0s: IMG_5461 shows neighbour houses along the top edge. A slightly tighter zoom would hide them.
+3. Caption Option A borrows the reference creator's phrase "dust, decisions and deadlines". That's fine as a trend nod, but Option C or a reworded line is safer if originality matters.
+
+## Posting steps
+1. Upload `out/WA_Oradell_BeforeAfter_IG_9x16_NOMUSIC.mp4` as a Reel
+2. Audio: open the reference reel → "Use audio" (or search the track name) → music 100%, original 0%
+3. Cover: `out/cover.jpg`. Caption and hashtags: copy/INSTAGRAM_COPY.md Option A. Location: Oradell, New Jersey
+4. Pinned first comment, Stories and DM replies: see copy/INSTAGRAM_COPY.md sections 3 and 6
